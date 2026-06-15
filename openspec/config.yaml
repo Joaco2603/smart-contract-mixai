@@ -1,0 +1,63 @@
+schema: spec-driven
+project: stellar-support-token
+mode: openspec
+strict_tdd: false
+context: |
+  Tech stack: Soroban smart contracts in Rust with a root Cargo workspace and Stellar CLI bootstrap workflow.
+  Architecture: The first implementation slice lives in `contracts/starter-token` and implements a fixed-supply XLM purchase contract.
+  Testing: The repository has executable workspace verification and Rust contract tests from the root.
+  Style: English technical artifacts, Testnet-first delivery, and no committed secrets.
+testing:
+  detected_at: 2026-06-15
+  strict_tdd_reason: Strict TDD is disabled by project configuration even though the Soroban workspace now has runnable verification commands.
+  test_runner:
+    available: true
+    framework: cargo test
+    command: cargo test -p starter-token
+  test_layers:
+    unit:
+      available: true
+      tool: cargo test -p starter-token
+    integration:
+      available: true
+      tool: ./scripts/check-workspace.sh
+    e2e:
+      available: false
+      tool: ""
+  coverage:
+    available: false
+    command: ""
+  quality_tools:
+    linter:
+      available: true
+      command: cargo fmt --all --check
+    type_checker:
+      available: true
+      command: cargo check --workspace
+    formatter:
+      available: true
+      command: cargo fmt --all
+rules:
+  proposal:
+    - Keep scope aligned to Stellar Testnet until maintainer approval for Mainnet exists.
+    - Include legal/compliance wording impacts for any token-facing change.
+  specs:
+    - Use Given/When/Then scenarios.
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY).
+    - Define contract behavior before product code or deployment scripts.
+  design:
+    - Document Soroban contract boundaries, storage model, and admin controls.
+    - Explain how tests will be introduced before implementation when scaffolding is missing.
+  tasks:
+    - Group tasks by setup, tests, implementation, and verification.
+    - Make test-scaffolding tasks explicit before any product-code task.
+  apply:
+    - Follow existing repository guardrails from README.md and IMPLEMENTATION_PLAN.md.
+    tdd: false
+    test_command: ./scripts/check-workspace.sh && cargo test -p starter-token
+  verify:
+    test_command: ./scripts/check-workspace.sh && cargo test -p starter-token
+    build_command: cargo check --workspace
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive or compliance-sensitive deltas.

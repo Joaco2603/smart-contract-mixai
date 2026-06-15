@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+
+# Agent-local registry cache
+.atl/
+
+# Stellar/Soroban local state and secrets
+.stellar/
+.soroban/
+*.pem
+*.key
+
+# Rust/Soroban build output
+target/
+*.wasm
+
+# Node tooling if a frontend/integration package is added later
+node_modules/
+dist/
+build/
+
+# OS/editor noise
+.DS_Store
